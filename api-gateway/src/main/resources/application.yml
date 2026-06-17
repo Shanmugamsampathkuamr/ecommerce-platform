@@ -48,7 +48,7 @@ eureka:
     prefer-ip-address: true
 
 jwt:
-  secret: ${JWT_SECRET:bXlTdXBlclNlY3JldEtleUZvckpXVEF1dGhlbnRpY2F0aW9u}
+  secret: ${JWT_SECRET:change-me-in-production}
 
 management:
   endpoints:

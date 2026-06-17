@@ -1,0 +1,19 @@
+# Dev profile — local development
+logging:
+  level:
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO
+    root: INFO
+
+eureka:
+  server:
+    enable-self-preservation: false
+    # WHY false in dev?
+    # Self preservation = don't remove services
+    # even if heartbeat missing!
+    # In dev → services start/stop frequently!
+    # We WANT them removed when stopped!
+    # In prod → keep true (network issues!)
+    eviction-interval-timer-in-ms: 3000
+    # Check for dead services every 3 seconds in dev!
+    # Faster cleanup in development!

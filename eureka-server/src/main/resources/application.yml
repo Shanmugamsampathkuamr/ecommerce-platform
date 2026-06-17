@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: eureka-server
+
+server:
+  port: 8761
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false
+    # WHY false?
+    # This IS the registry!
+    # No need to register itself!
+    fetch-registry: false
+    # WHY false?
+    # No other registry to fetch from!
+    # It IS the registry!
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

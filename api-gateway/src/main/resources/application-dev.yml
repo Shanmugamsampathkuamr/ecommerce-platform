@@ -1,0 +1,5 @@
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.ecommerce.gateway: DEBUG
+    root: INFO

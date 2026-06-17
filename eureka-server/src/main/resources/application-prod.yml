@@ -1,0 +1,25 @@
+# Prod profile — production
+logging:
+  level:
+    root: WARN
+    com.netflix.eureka: WARN
+  file:
+    name: /var/log/eureka/eureka.log
+
+eureka:
+  server:
+    enable-self-preservation: true
+    # WHY true in prod?
+    # Network blips are common in production!
+    # Don't remove services just because
+    # one heartbeat missed!
+    # Self preservation keeps them registered!
+    eviction-interval-timer-in-ms: 60000
+    # Check every 60 seconds in prod!
+    # Less aggressive than dev!
+
+  instance:
+    lease-renewal-interval-in-seconds: 30
+    # Send heartbeat every 30 seconds!
+    lease-expiration-duration-in-seconds: 90
+    # Remove service if no heartbeat for 90 seconds!

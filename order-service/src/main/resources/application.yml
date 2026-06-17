@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: order-service
+
+server:
+  port: 8083
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+kafka:
+  bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka1:9092,kafka2:9092,kafka3:9092}
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+        # WHY timeouts?
+        # If service doesn't respond in 5s ? fail fast!
+        # Don't wait forever!
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

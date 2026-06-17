@@ -1,0 +1,6 @@
+logging:
+  level:
+    root: WARN
+    com.ecommerce.notification: INFO
+  file:
+    name: /var/log/notification-service/app.log

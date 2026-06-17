@@ -1,0 +1,6 @@
+logging:
+  level:
+    root: WARN
+    com.ecommerce.gateway: INFO
+  file:
+    name: /var/log/gateway/gateway.log
